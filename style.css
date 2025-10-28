@@ -1,0 +1,105 @@
+/* Paleta rosa */
+:root {
+  --rosa-claro: #ffd6ec;
+  --rosa: #ff9ac2;
+  --rosa-escuro: #e14b84;
+  --fundo: #2a002f;
+  --texto: #fff;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg, var(--fundo), #3a003a);
+  color: var(--texto);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 2rem;
+  background: var(--rosa-escuro);
+  color: white;
+  box-shadow: 0 4px 20px rgba(255, 0, 128, 0.3);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+header p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: #ffe3f0;
+}
+
+.tabs {
+  max-width: 800px;
+  margin: 3rem auto;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.2);
+}
+
+/* Esconde os botões de rádio */
+.tabs input {
+  display: none;
+}
+
+.tabs label {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  margin: 0 0.2rem;
+  border-radius: 30px;
+  background: var(--rosa);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tabs label:hover {
+  background: var(--rosa-escuro);
+}
+
+.tab-content {
+  display: none;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mostra o conteúdo da aba selecionada */
+#tab1:checked ~ #content1,
+#tab2:checked ~ #content2,
+#tab3:checked ~ #content3 {
+  display: block;
+}
+
+/* Deixa o botão ativo destacado */
+#tab1:checked + label,
+#tab2:checked + label,
+#tab3:checked + label {
+  background: var(--rosa-escuro);
+  box-shadow: 0 0 10px var(--rosa);
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #ffc6e4;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
